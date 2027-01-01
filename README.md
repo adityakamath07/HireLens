@@ -4,6 +4,8 @@
 
 ## How to use HireLens
 
+Use this link: hirelenses.vercel.app
+OR
 1. Enter a GitHub username or a link to a GitHub profile or repository.
 2. Review the profile details and browse the public repository cards.
 3. Open any repository to inspect its source and decide for yourself what the project demonstrates.
