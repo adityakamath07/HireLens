@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a GitHub profile and its public repositories.">
+  <title>HireLens — GitHub profile insights</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner shell">
+    <a class="brand" href="./index.html" aria-label="HireLens home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><circle cx="17" cy="17" r="10" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M24.5 24.5 33 33M13 12.5v9M21 12.5v9M13 17h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> HireLens</a>
+    <span class="top-note"><span class="motto-copy"><span>Look beyond the résumé.</span></span><span class="motto-rule" aria-hidden="true"></span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-area shell" aria-label="Search GitHub">
+      <div class="search-copy">
+        <div class="eyebrow">GitHub profile explorer</div>
+        <h1>See the work<br>behind the profile.</h1>
+        <p>Explore public repositories, project activity, and a structured profile overview in one place.</p>
+      </div>
+      <form class="search-form" id="search-form">
+        <input id="github-query" type="search" placeholder="GitHub username or repository URL" aria-label="GitHub username or repository URL" required>
+        <button type="submit">Analyze profile <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="hint">Try a username such as <strong>octocat</strong> or a github.com URL</div>
+      <p class="search-disclaimer">Analysis is based on public GitHub signals and may not be accurate. Completion and AI-use estimates are not definitive.</p>
+      <p class="error" id="search-error" role="alert">Enter a GitHub username or github.com URL to continue.</p>
+    </section>
+
+    <div class="analysis shell" id="analysis" aria-live="polite">
+      <div class="loading-state" id="loading-state" role="status" aria-live="polite">
+        <span class="loading-orbit" aria-hidden="true"><span></span></span>
+        <div class="loading-copy"><strong id="loading-title">Finding the profile</strong><p id="loading-detail">Getting public GitHub information ready for review…</p></div>
+        <span class="loading-accent" aria-hidden="true"></span>
+      </div>
+      <section class="profile" aria-label="Profile overview">
+        <img class="avatar" id="avatar" src="" alt="GitHub profile avatar">
+        <div>
+          <h2 id="profile-name">GitHub profile</h2>
+          <p id="profile-handle">Profile details will appear here</p>
+          <div class="stats"><span class="stat" id="stat-repos">Public repos —</span><span class="stat" id="stat-followers">Followers —</span><span class="stat" id="stat-following">Following —</span><span class="stat" id="stat-joined">Joined —</span></div>
+        </div>
+        <a class="profile-link" id="github-link" href="https://github.com" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+      </section>
+
+      <section class="section complete-projects" aria-labelledby="complete-title">
+        <div class="section-head"><div><h2 id="complete-title">Complete projects</h2><p>Repositories with stronger documentation and completion signals.</p></div><div class="scroll-controls"><button type="button" data-scroll="complete-row" data-dir="-1" aria-label="Scroll complete projects left">‹</button><button type="button" data-scroll="complete-row" data-dir="1" aria-label="Scroll complete projects right">›</button></div></div>
+        <div class="repo-row" id="complete-row">
+          <article class="repo-card"><h3>Project name</h3><p>Repository summary will be shown here when GitHub data is connected.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+          <article class="repo-card"><h3>Project name</h3><p>Cards will scroll horizontally to make room for more repositories.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+          <article class="repo-card"><h3>Project name</h3><p>Public repository details and activity will populate in this section.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+        </div>
+      </section>
+
+      <section class="section incomplete incomplete-projects" aria-labelledby="incomplete-title">
+        <div class="section-head"><div><h2 id="incomplete-title">In progress / incomplete</h2><p>Repositories with explicit work-in-progress notes or fewer completion signals.</p></div><div class="scroll-controls"><button type="button" data-scroll="incomplete-row" data-dir="-1" aria-label="Scroll incomplete projects left">‹</button><button type="button" data-scroll="incomplete-row" data-dir="1" aria-label="Scroll incomplete projects right">›</button></div></div>
+        <div class="repo-row" id="incomplete-row">
+          <article class="repo-card"><h3>Project name</h3><p>Possible unfinished project; classification will be based on visible signals.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+          <article class="repo-card"><h3>Project name</h3><p>Repository details and the reason for its classification will appear here.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+          <article class="repo-card"><h3>Project name</h3><p>Cards can be browsed with the horizontal controls or by swiping.</p><div class="repo-meta"><span>Language</span><span>★ —</span><span>Updated —</span></div></article>
+        </div>
+      </section>
+
+      <section class="section signals-section" aria-labelledby="signals-title">
+        <div class="section-head"><div><h2 id="signals-title">Profile signals</h2><p>Patterns from public code and repository metadata.</p></div></div>
+        <div class="analysis-grid">
+          <article class="panel"><h3>AI coding likelihood</h3><p id="ai-summary">HireLens scans source code patterns and assigns each repository a heuristic score. A score over 75% places a repository in the AI bracket.</p><div class="chart-placeholder"><div class="donut" id="ai-chart" aria-label="Share of code-scanned repositories scoring above the AI bracket threshold"><span id="ai-percent">—</span></div><div class="legend"><b>Repositories above 75%</b><br><span id="ai-count">Not analyzed yet</span><br><b>Scanned</b><br><span id="ai-unknown">Unknown</span></div></div><div class="ai-evidence-wrap"><h4>Source code results</h4><ul class="ai-evidence-list" id="ai-evidence-list"><li>Run an analysis to see repository scores.</li></ul><p class="ai-disclaimer">This code-pattern estimate is not proof of authorship. Generic coding habits have low weight to reduce false positives.</p></div></article>
+          <article class="panel"><h3>Repository overview</h3><p id="repo-summary">Public repositories will be grouped using visible project signals such as descriptions, README files, and recent activity.</p><p><strong>Evidence status:</strong> <span id="analysis-status">Not analyzed yet</span></p></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cert-title">
+        <div class="section-head"><div><h2 id="cert-title">Certifications & links</h2><p>Public credentials and professional links associated with the profile.</p></div></div>
+        <div class="cert-grid">
+          <article class="panel social-card linkedin-card" id="linkedin-panel"><span class="social-logo linkedin-logo" aria-hidden="true">in</span><div class="social-copy"><span class="social-kicker">Professional profile</span><h3>LinkedIn</h3><p id="linkedin-content">No LinkedIn account linked.</p></div></article>
+          <article class="panel social-card github-cert-card" id="cert-panel"><img class="social-logo github-logo" src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub logo"><div class="social-copy"><span class="social-kicker">Public profile evidence</span><h3>Certificates on GitHub</h3><p class="cert-note">References in public profile and credential repositories. Authenticity is not verified.</p><ul class="cert-list" id="cert-list"><li>No certificate references found yet.</li></ul></div></article>
+          <article class="panel contact-card" id="contact-panel"><span class="contact-icon" id="contact-icon" aria-hidden="true">✉</span><div class="social-copy"><span class="social-kicker">Public contact</span><h3>Contact this person</h3><p id="contact-content">No public email listed on GitHub.</p></div></article>
+        </div>
+      </section>
+      <p class="footnote">Only public profile and repository information can be analyzed.</p>
+    </div>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
